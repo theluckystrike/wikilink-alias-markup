@@ -192,11 +192,13 @@ export async function collectErrors(): Promise<void> {
 
 /** Hovers el with the Mod key held, as a user does in Live Preview, and waits for the page preview of Target. */
 export async function hoverShowsPreview(selector: string): Promise<boolean> {
+	await focusWindow();
 	await browser.execute(() => document.querySelectorAll('.hover-popover').forEach((p) => p.remove()));
 	for (let attempt = 0; attempt < 6; attempt++) {
 		await browser.executeObsidian(({ obsidian }, sel) => {
 			const el = document.querySelector<HTMLElement>(sel);
 			if (!el) throw new Error(`no element ${sel}`);
+			el.scrollIntoView({ block: 'center' });
 			const r = el.getBoundingClientRect();
 			const mac = obsidian.Platform.isMacOS;
 			const init = { bubbles: true, cancelable: true, clientX: r.left + r.width / 2, clientY: r.top + r.height / 2, ctrlKey: !mac, metaKey: mac };

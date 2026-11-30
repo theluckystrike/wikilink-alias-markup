@@ -34,7 +34,7 @@ Write the alias the way you write any Markdown text. The plugin shows inline cod
 
 <img src="https://raw.githubusercontent.com/theluckystrike/wikilink-alias-markup/HEAD/docs/wikilink-alias-markup.gif" alt="A note with wikilinks: first the aliases show backticks and stars as text, then inline code, italic and bold, then the cursor in a link shows its source" width="720">
 
-Free: inline code, bold, italic, strikethrough and highlight, in Reading view and Live Preview, in tables and callouts. Pro: math in aliases. $15 one time or $5 a month: [Sponsor](https://github.com/sponsors/theluckystrike?frequency=one-time&metadata_source=wikilink-alias-markup).
+Free: inline code, bold, italic, strikethrough and highlight, in Reading view and Live Preview, in tables and callouts. Pro: math in aliases. $15 one time or $5 a month: [Sponsor](https://notemods.com/pro/go?p=wikilink-alias-markup&s=readme).
 
 ### What Obsidian shows without it
 
@@ -112,7 +112,7 @@ After a minor or major update, this plugin opens one What's new tab in the backg
 
 To sign in and enable Pro:
 
-1. Sponsor via [GitHub Sponsors](https://github.com/sponsors/theluckystrike?frequency=one-time&metadata_source=wikilink-alias-markup). A total payment of $15 meets the payment requirement for Pro without further payment. Sign-in and the checks below still apply.
+1. Sponsor via [GitHub Sponsors](https://notemods.com/pro/go?p=wikilink-alias-markup&s=readme). A total payment of $15 meets the payment requirement for Pro without further payment. Sign-in and the checks below still apply.
 2. In Obsidian, open the settings of Wikilink Alias Markup and select "Sign in with GitHub".
 3. The plugin copies a code and opens github.com/login/device. Paste the code there and approve.
 
@@ -146,7 +146,7 @@ The core features are free. Pro features need a GitHub Sponsors sponsorship of t
 
 [One payment turns on Pro in every NoteMods plugin](https://notemods.com/pro/).
 
-GitHub handles the payment. Sponsor at https://github.com/sponsors/theluckystrike?frequency=one-time&metadata_source=wikilink-alias-markup. You need no account for the free features. Pro needs the GitHub account that sponsors.
+GitHub handles the payment. Sponsor at https://notemods.com/pro/go?p=wikilink-alias-markup&s=readme. You need no account for the free features. Pro needs the GitHub account that sponsors.
 
 Until you select "Sign in with GitHub" in the settings, Wikilink Alias Markup makes no network requests. Sign in uses the GitHub device flow. Wikilink Alias Markup sends its public client ID and the scope `read:user` to `https://github.com/login/device/code` and shows you a code. While you enter the code at https://github.com/login/device, it asks `https://github.com/login/oauth/access_token` every few seconds to check the sign-in status. The scope permits profile reads only. GitHub needs this access to show the sponsorship tier. It grants no repository scope and no write access.
 

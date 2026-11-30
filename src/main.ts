@@ -43,7 +43,10 @@ export default class WikilinkAliasMarkupPlugin extends Plugin {
 			void pro.refresh();
 			this.registerInterval(window.setInterval(() => void pro.refresh(), PRO_TICK_MS));
 			// Notes that were open before the plugin loaded show the markup at once.
-			this.rerenderReading();
+			const timer = window.setTimeout(() => {
+				if (this.reading) this.rerenderReading();
+			}, 0);
+			this.register(() => window.clearTimeout(timer));
 		});
 	}
 

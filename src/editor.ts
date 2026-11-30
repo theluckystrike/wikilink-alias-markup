@@ -220,7 +220,7 @@ export function aliasMarkupExtension(host: EditorHost): Extension {
 				const oldTree = syntaxTree(u.startState);
 				const newTree = syntaxTree(u.state);
 				// The parser reached text that it had not parsed before: links there can be drawn now.
-				const grew = oldTree !== newTree && oldTree.length < Math.min(newTree.length, u.view.viewport.to);
+				const grew = !u.docChanged && oldTree !== newTree && oldTree.length < Math.min(newTree.length, u.view.viewport.to);
 				if (redraw || modeChanged || u.viewportChanged || grew) {
 					this.decorations = buildDecorations(u.view, host);
 					return;
