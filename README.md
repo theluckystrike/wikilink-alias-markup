@@ -34,7 +34,7 @@ Write the alias the way you write any Markdown text. The plugin shows inline cod
 
 <img src="https://raw.githubusercontent.com/theluckystrike/wikilink-alias-markup/HEAD/docs/wikilink-alias-markup.gif" alt="A note with wikilinks: first the aliases show backticks and stars as text, then inline code, italic and bold, then the cursor in a link shows its source" width="720">
 
-Free: inline code, bold, italic, strikethrough and highlight, in Reading view and Live Preview, in tables and callouts. Pro: math in aliases. $15 one time or $5 a month: [Sponsor](https://notemods.com/pro/go?p=wikilink-alias-markup&s=readme).
+Free: inline code, bold, italic, strikethrough and highlight, in Reading view and Live Preview, in tables and callouts. Pro: math in aliases. $29 once or $9 a month: [Sponsor](https://notemods.com/pro/go?p=wikilink-alias-markup&s=readme).
 
 ### What Obsidian shows without it
 
