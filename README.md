@@ -5,7 +5,7 @@ Wikilink Alias Markup shows the Markdown markup in the alias of a wikilink. Obsi
 ## Quick start
 
 1. Install and enable the plugin (see Install below).
-2. Make a new note and paste this text into it:
+2. Make a new note and paste this text into it.
 
 ```markdown
 Run [[Obsidian|`obsidian`]] to open the app from a terminal.
@@ -34,7 +34,7 @@ Write the alias the way you write any Markdown text. The plugin shows inline cod
 
 <img src="https://raw.githubusercontent.com/theluckystrike/wikilink-alias-markup/HEAD/docs/wikilink-alias-markup.gif" alt="A note with wikilinks: first the aliases show backticks and stars as text, then inline code, italic and bold, then the cursor in a link shows its source" width="720">
 
-Free: inline code, bold, italic, strikethrough and highlight, in Reading view and Live Preview, in tables and callouts. Pro: math in aliases. $29 once or $9 a month: [Sponsor](https://notemods.com/pro/go?p=wikilink-alias-markup&s=readme).
+The free version renders inline code, bold, italic, strikethrough, and highlight in Reading view and Live Preview, including inside tables and callouts. Pro adds math in aliases for $29 once or $9 a month via [GitHub Sponsors ($29 once)](https://github.com/sponsors/theluckystrike/sponsorships?tier_id=690565&frequency=one-time&metadata_source=wikilink-alias-markup) or [$9 monthly](https://github.com/sponsors/theluckystrike/sponsorships?tier_id=690564&frequency=recurring&metadata_source=wikilink-alias-markup).
 
 ### What Obsidian shows without it
 
@@ -81,7 +81,7 @@ To install by hand, copy `main.js`, `manifest.json` and `styles.css` from the la
 
 ## Usage
 
-There is nothing to set up. Write a wikilink with an alias, `[[target|alias]]`, and put markup in the alias.
+There is nothing to configure and no extra commands to memorize. The plugin runs automatically in Reading view and Live Preview. Write a wikilink with an alias, `[[target|alias]]`, and put markup in the alias.
 
 | You write | You see |
 | --- | --- |
@@ -110,13 +110,24 @@ After a minor or major update, this plugin opens one What's new tab in the backg
 
 ## Pro
 
-To sign in and enable Pro:
+Follow these steps to sign in and enable Pro.
 
-1. Sponsor via [GitHub Sponsors](https://notemods.com/pro/go?p=wikilink-alias-markup&s=readme). A total payment of $29 meets the payment requirement for Pro without further payment. Sign-in and the checks below still apply.
+1. Sponsor via [GitHub Sponsors ($29 once)](https://github.com/sponsors/theluckystrike/sponsorships?tier_id=690565&frequency=one-time&metadata_source=wikilink-alias-markup) or [$9 a month](https://github.com/sponsors/theluckystrike/sponsorships?tier_id=690564&frequency=recurring&metadata_source=wikilink-alias-markup). A total payment of $29 meets the payment requirement for Pro without further payment. Sign-in and the checks below still apply.
 2. In Obsidian, open the settings of Wikilink Alias Markup and select "Sign in with GitHub".
 3. The plugin copies a code and opens github.com/login/device. Paste the code there and approve.
 
 If you sponsor after you sign in, select Refresh. A negative sponsorship answer turns Pro off.
+
+## NoteMods Pro
+
+One sponsorship activates Pro in this plugin and across every NoteMods plugin. Choose [$29 once](https://github.com/sponsors/theluckystrike/sponsorships?tier_id=690565) for lifetime access or [$9 a month](https://github.com/sponsors/theluckystrike/sponsorships?tier_id=690564&frequency=recurring) on GitHub Sponsors.
+
+| Plan | Price | Included |
+| --- | --- | --- |
+| Free | $0 | Inline code, bold, italic, strikethrough, and highlight in Reading view and Live Preview with no account required |
+| NoteMods Pro | $29 once or $9 a month | Math in aliases plus all Pro features across every NoteMods plugin |
+
+Browse more utilities in [NoteMods tools](https://notemods.com/tools/) or grab the [NoteMods starter vault](https://notemods.com/starter-vault/) to get set up quickly.
 
 ## FAQ
 
@@ -156,9 +167,19 @@ After a successful check, Pro can work offline for up to 14 days. Sign out or a 
 
 ## Support
 
-Plugin page: [wikilink-alias-markup](https://notemods.com/plugins/wikilink-alias-markup/).
+Visit the [wikilink-alias-markup plugin page](https://notemods.com/plugins/wikilink-alias-markup/) for documentation and related plugins.
 
 Report bugs and ask for features in the GitHub issues of this repository. Add your Obsidian version and a small sample note.
+
+```bash
+npm ci
+npm run build
+npm test
+```
+
+## License
+
+MIT
 
 ## Community
 

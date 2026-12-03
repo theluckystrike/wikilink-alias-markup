@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { StreamLanguage, forceParsing } from '@codemirror/language';
 import { EditorState, EditorSelection } from '@codemirror/state';
 import { EditorView, ViewPlugin, type DecorationSet } from '@codemirror/view';
@@ -111,5 +111,27 @@ describe('Live Preview decorations', () => {
 		}
 		// The check is not empty: most steps have drawn links.
 		expect(drawn).toBeGreaterThan(300);
+	});
+
+	it('keeps plain math fallback when MathJax fails to load in Live Preview', async () => {
+		const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+		const failingHost: EditorHost = {
+			app: { workspace: { trigger: vi.fn(), openLinkText: vi.fn() } } as never,
+			options: () => ({ livePreview: true, math: true }),
+			math: { load: () => Promise.reject(new Error('offline')), render: () => document.createElement('span'), finish: () => undefined },
+		};
+		const ext = aliasMarkupExtension(failingHost);
+		const state = EditorState.create({ doc: 'Intro\n[[Ammonia|$NH_3$]]', extensions: [md, editorLivePreviewField.init(() => true), ext] });
+		const parent = document.createElement('div');
+		document.body.appendChild(parent);
+		const view = new EditorView({ state, parent });
+		views.push(view);
+		forceParsing(view, view.state.doc.length, 1e6);
+		await Promise.resolve();
+		await Promise.resolve();
+		const el = parent.querySelector('.wam-math');
+		expect(el?.textContent).toBe('$NH_3$');
+		expect(warn).toHaveBeenCalledOnce();
+		warn.mockRestore();
 	});
 });

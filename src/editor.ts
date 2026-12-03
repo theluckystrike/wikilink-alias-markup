@@ -78,12 +78,18 @@ class MathWidget extends WidgetType {
 		el.setAttribute('aria-label', this.target);
 		const info = view.state.field(editorInfoField, false);
 		const sourcePath = info?.file?.path ?? '';
-		void this.host.math.load().then(() => {
-			if (!el.isConnected && !el.parentElement) return;
-			el.empty();
-			el.appendChild(this.host.math.render(this.tex));
-			void this.host.math.finish();
-		});
+		void this.host.math
+			.load()
+			.then(() => {
+				if (!el.isConnected && !el.parentElement) return;
+				const rendered = this.host.math.render(this.tex);
+				el.empty();
+				el.appendChild(rendered);
+				void this.host.math.finish();
+			})
+			.catch((e: unknown) => {
+				console.warn('Wikilink Alias Markup: math did not load', e);
+			});
 		el.textContent = `$${this.tex}$`;
 		el.addEventListener('mouseover', (event) => {
 			this.host.app.workspace.trigger('hover-link', { event, source: 'editor', hoverParent: info ?? null, targetEl: el, linktext: this.target, sourcePath });
