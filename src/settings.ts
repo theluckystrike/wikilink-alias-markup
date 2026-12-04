@@ -75,7 +75,24 @@ export class WikilinkAliasMarkupSettingTab extends PluginSettingTab {
 					: 'Free version: inline code, bold, italic, strikethrough and highlight in aliases, in Reading view and Live Preview. Pro adds math in aliases.',
 			},
 			// The Pro group comes after the settings of the plugin.
-			{ name: 'Pro catalog value', visible: () => !this.plugin.pro || proNoticeKind(this.plugin.pro) === 'pitch', render: (setting: Setting) => { setting.settingEl.empty(); renderProValueCard(setting.settingEl, { pluginId: 'wikilink-alias-markup', surface: 'settings', detail: PRO_UI.proSummary }); } }, ...(this.plugin.pro ? sponsorsSettingItems(this.plugin.pro, PRO_UI) : []),
+			{
+				name: 'Pro catalog value',
+				visible: () => !this.plugin.pro || proNoticeKind(this.plugin.pro) === 'pitch',
+				render: (setting: Setting) => {
+					setting.settingEl.empty();
+					renderProValueCard(setting.settingEl, {
+						pluginId: 'wikilink-alias-markup',
+						surface: 'settings',
+						detail: PRO_UI.proSummary,
+						proFeatures: [
+							'Render inline $...$ LaTeX math inside wikilink aliases in Reading view via MathJax',
+							'Display clickable math aliases in Live Preview while keeping native hover previews',
+							'Unlock Pro across all 260+ NoteMods plugins with one lifetime GitHub sponsorship',
+						],
+					});
+				},
+			},
+			...(this.plugin.pro ? sponsorsSettingItems(this.plugin.pro, PRO_UI) : []),
 		];
 	}
 

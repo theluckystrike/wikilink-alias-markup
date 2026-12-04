@@ -18,7 +18,6 @@ Status: [[Draft plan|**Draft** ~~v1~~ ==v2==]] is ready.
 | ----- | ---- |
 | Command | [[Obsidian\|`obsidian`]] |
 
-> [!tip] Callout
 > Chapter [[The TeXbook|`20` of *The TeXbook*]] covers definitions.
 ```
 
@@ -68,7 +67,7 @@ A click on the formatted alias opens the target note, as on any link. The core p
 
 ### Math in aliases (Pro)
 
-With Pro, `$...$` in an alias shows as math, for example `[[Ammonia|$NH_3$]]`. Reading view uses the MathJax of Obsidian. In Live Preview, the math opens the link on click. A dollar sign with a space after it, or a dollar amount such as `$5`, stays text. In the free version, the dollar signs show as text, as Obsidian shows them.
+With Pro, `$...$` in an alias shows as math, for example `[[Ammonia|$NH_3$]]`. Reading view uses the MathJax of Obsidian. In Live Preview, the math opens the link on click. A dollar sign with a space after it, or a dollar amount such as `$20`, stays text. In the free version, the dollar signs show as text, as Obsidian shows them.
 
 <img src="https://raw.githubusercontent.com/theluckystrike/wikilink-alias-markup/HEAD/docs/math.png" alt="Live Preview with Pro: the aliases of two links show the chemical formulas as math" width="720">
 
@@ -95,7 +94,7 @@ There is nothing to configure and no extra commands to memorize. The plugin runs
 
 In a table cell, write the pipe of the link as `\|`, as Obsidian asks: ``[[Obsidian\|`obsidian`]]``.
 
-The rules follow CommonMark. A `_` inside a word, as in `snake_case_name`, stays text. Markup inside backticks stays text. A link without an alias, such as `[[snake_case_name]]`, never changes. An embed, `![[...]]`, never changes.
+The rules follow CommonMark. A `_` inside a word, as in `snake_case_name`, stays text. Markup inside backticks stays text. A link without an alias, such as `[[snake_case_name]]`, never changes. Embedded note links never change.
 
 ## Settings
 
